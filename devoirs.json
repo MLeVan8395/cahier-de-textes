@@ -1,0 +1,41 @@
+{
+  "titre": "Cahier de textes – MAA/Jazz",
+  "sousTitre": "Les devoirs de M. Le Van",
+  "majLe": "2026-11-03",
+  "cours": [
+    { "id": "fm1", "nom": "FM MAA/Jazz – cycle 1" },
+    { "id": "fm2", "nom": "FM MAA/Jazz – cycle 2" },
+    { "id": "guitare", "nom": "Guitare MAA/Jazz" }
+  ],
+  "devoirs": [
+    {
+      "id": "d1",
+      "cours": "fm1",
+      "donneLe": "2026-11-03",
+      "pour": "2026-11-10",
+      "titre": "Lecture de notes en clé de sol",
+      "consigne": "Faire 3 séries dans l'Atelier FM (lecture de notes, de Do à Sol).\nChanter la gamme de Do majeur en nommant les notes.",
+      "liens": [
+        { "texte": "Atelier FM", "url": "https://mlevan8395.github.io/atelier-fm/" }
+      ]
+    },
+    {
+      "id": "d2",
+      "cours": "fm2",
+      "donneLe": "2026-11-03",
+      "pour": "2026-11-10",
+      "titre": "Accords à 4 sons",
+      "consigne": "Écrire Cmaj7, Dm7, G7 sur la portée.\nRepérer la septième de chaque accord.",
+      "liens": []
+    },
+    {
+      "id": "d3",
+      "cours": "guitare",
+      "donneLe": "2026-11-03",
+      "pour": "2026-11-10",
+      "titre": "Pentatonique mineure de La",
+      "consigne": "Position 1, au métronome à 70, en croches.\nPuis improviser 2 minutes sur la grille Am – Dm – Em.",
+      "liens": []
+    }
+  ]
+}

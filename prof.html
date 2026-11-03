@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; connect-src 'self'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow">
+<title>Cahier de textes – espace prof</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="wrap">
+  <header>
+    <h1>Espace prof</h1>
+    <p>Prépare les devoirs ici, puis mets le fichier <code>devoirs.json</code> en ligne sur GitHub.</p>
+  </header>
+
+  <div class="notice">
+    <strong>Règle d'or :</strong> jamais de nom, prénom, photo, adresse, téléphone ni e-mail d'élève.
+    Ce site est public : écris uniquement des consignes valables pour tout un cours.
+  </div>
+
+  <h2>Nouveau devoir</h2>
+  <form id="form" autocomplete="off">
+    <input type="hidden" id="f-id">
+    <label for="f-cours">Cours</label>
+    <select id="f-cours" required></select>
+    <div class="row">
+      <div><label for="f-donne">Donné le</label><input type="date" id="f-donne" required></div>
+      <div><label for="f-pour">Pour le</label><input type="date" id="f-pour"></div>
+    </div>
+    <label for="f-titre">Titre</label>
+    <input id="f-titre" maxlength="120" required placeholder="ex. Lecture de notes en clé de sol">
+    <label for="f-consigne">Consigne</label>
+    <textarea id="f-consigne" maxlength="2000" placeholder="Une étape par ligne"></textarea>
+    <label>Liens (https uniquement : Atelier FM, partition, audio…)</label>
+    <div id="f-liens"></div>
+    <div class="btns">
+      <button type="button" class="btn ghost" id="add-lien">+ Ajouter un lien</button>
+    </div>
+    <p class="alert" id="alerte" role="alert"></p>
+    <div class="btns">
+      <button type="submit" class="btn" id="enregistrer">Ajouter le devoir</button>
+      <button type="button" class="btn ghost" id="annuler" hidden>Annuler la modification</button>
+    </div>
+  </form>
+
+  <h2>Devoirs en ligne</h2>
+  <div id="liste"></div>
+  <div class="btns">
+    <button type="button" class="btn ghost" id="nettoyer">Supprimer les devoirs de plus de 4 semaines</button>
+  </div>
+
+  <h2>Publier</h2>
+  <p class="small">1. Télécharge ou copie le fichier. 2. Ouvre la page GitHub, remplace tout le contenu de <code>devoirs.json</code>, puis « Commit changes ». Le site se met à jour en 1 à 2 minutes.</p>
+  <div class="btns">
+    <button type="button" class="btn" id="telecharger">Télécharger devoirs.json</button>
+    <button type="button" class="btn ghost" id="copier">Copier le contenu</button>
+    <a class="btn ghost" id="github" target="_blank" rel="noopener noreferrer" hidden>Ouvrir devoirs.json sur GitHub</a>
+  </div>
+  <p class="status" id="status" aria-live="polite"></p>
+
+  <details>
+    <summary>Réglages : titre et liste des cours</summary>
+    <label for="r-titre">Titre du site</label><input id="r-titre" maxlength="80">
+    <label for="r-sous">Sous-titre</label><input id="r-sous" maxlength="120">
+    <label>Cours (un nom générique, jamais un nom d'élève)</label>
+    <div id="r-cours"></div>
+    <div class="btns">
+      <button type="button" class="btn ghost" id="add-cours">+ Ajouter un cours</button>
+    </div>
+  </details>
+
+  <details>
+    <summary>Recharger / importer</summary>
+    <p class="small">Ton brouillon est gardé sur cet appareil uniquement. Tu peux repartir de la version en ligne ou importer un fichier.</p>
+    <div class="btns">
+      <button type="button" class="btn ghost" id="recharger">Repartir de la version en ligne</button>
+      <label class="btn-like">
+        Importer un fichier<input type="file" id="importer" accept="application/json,.json" hidden>
+      </label>
+    </div>
+  </details>
+
+  <footer><a href="index.html">← Voir la page élèves</a> · <a href="confidentialite.html">Confidentialité</a></footer>
+</main>
+<script src="prof.js"></script>
+</body>
+</html>

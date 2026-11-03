@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Protection des données : aucune ressource externe, aucun traceur, aucun envoi de données -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow">
+<title>Cahier de textes</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="wrap">
+  <header>
+    <h1 id="titre">Cahier de textes</h1>
+    <p id="sousTitre"></p>
+  </header>
+
+  <nav class="chips" id="chips" aria-label="Choisir ton cours"></nav>
+
+  <section>
+    <h2>À faire</h2>
+    <div id="aFaire"></div>
+  </section>
+
+  <details>
+    <summary>Devoirs passés</summary>
+    <div id="passes"></div>
+  </details>
+
+  <footer>
+    <p id="maj"></p>
+    <p>Ce site ne te demande aucun nom, ne crée aucun compte et n'utilise aucun cookie.
+      <a href="confidentialite.html">Tes données et ce site</a></p>
+  </footer>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
