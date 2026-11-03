@@ -232,3 +232,51 @@ function toutAfficher() { remplirSelectCours(); viderFormulaire(); afficherListe
   }
   toutAfficher();
 })();
+
+// ---------- dictée vocale ----------
+// Seule la voix du prof est concernée. Sur Chrome/Android, la reconnaissance passe par les serveurs de Google.
+(function dicteeVocale() {
+  const Reco = window.SpeechRecognition || window.webkitSpeechRecognition;
+  const bouton = $("micro"), zone = $("transcription");
+  if (!Reco) {
+    bouton.hidden = true;
+    $("dictee-aide").textContent = "Ce navigateur ne propose pas la dictée intégrée : utilise le micro de ton clavier dans les cases ci-dessous (Chrome ou Safari permettent le bouton de dictée).";
+    return;
+  }
+  let reco = null, final = "", actif = false;
+
+  function remplir(texte) {
+    const r = Dictee.analyser(texte, data.cours);
+    const champs = [];
+    const poser = (id, v) => { if (!v) return; const e = $(id); e.value = v; e.classList.add("rempli"); setTimeout(() => e.classList.remove("rempli"), 2500); champs.push(id); };
+    poser("f-cours", r.cours); poser("f-pour", r.pour); poser("f-titre", r.titre); poser("f-consigne", r.consigne);
+    if (!$("f-donne").value) $("f-donne").value = aujourdhui();
+    const manque = [];
+    if (!r.cours) manque.push("le cours");
+    if (!r.pour) manque.push("la date");
+    statut(manque.length ? `Vérifie ${manque.join(" et ")}, puis valide.` : "Relis puis clique sur « Ajouter le devoir ».");
+  }
+
+  function arreter() { actif = false; bouton.classList.remove("ecoute"); bouton.textContent = "🎤 Dicter le devoir"; }
+
+  bouton.addEventListener("click", () => {
+    if (actif) { reco.stop(); return; }
+    reco = new Reco();
+    reco.lang = "fr-FR"; reco.continuous = true; reco.interimResults = true;
+    final = ""; zone.textContent = "J'écoute…";
+    reco.onresult = e => {
+      let provisoire = "";
+      for (let i = e.resultIndex; i < e.results.length; i++) {
+        if (e.results[i].isFinal) final += e.results[i][0].transcript + " ";
+        else provisoire += e.results[i][0].transcript;
+      }
+      zone.textContent = (final + provisoire).trim() || "J'écoute…";
+    };
+    reco.onerror = e => {
+      zone.textContent = e.error === "not-allowed" ? "Micro refusé : autorise le micro pour ce site dans ton navigateur." : e.error === "no-speech" ? "Je n'ai rien entendu, réessaie." : "Dictée interrompue (" + e.error + ").";
+    };
+    reco.onend = () => { arreter(); if (final.trim()) { zone.textContent = "« " + final.trim() + " »"; remplir(final); } };
+    reco.start(); actif = true;
+    bouton.classList.add("ecoute"); bouton.textContent = "⏹ Terminer la dictée";
+  });
+})();

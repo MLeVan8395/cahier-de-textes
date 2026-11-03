@@ -80,3 +80,9 @@ a.btn, .btn-like {
 }
 a.btn[hidden] { display: none; }
 .invisible { display: none; }
+.dictee { background: var(--accent-soft); border-radius: var(--radius); padding: 14px 16px; margin-bottom: 8px; }
+.dictee .small { margin: 8px 0 0; }
+#micro.ecoute { background: var(--danger); border-color: var(--danger); }
+.transcription { margin: 8px 0 0; font-style: italic; white-space: pre-wrap; min-height: 0; }
+.transcription:empty { display: none; }
+.rempli { outline: 2px solid var(--accent); outline-offset: 1px; }

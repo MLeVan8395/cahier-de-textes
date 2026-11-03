@@ -22,6 +22,11 @@
   </div>
 
   <h2>Nouveau devoir</h2>
+  <div class="dictee">
+    <button type="button" class="btn" id="micro">🎤 Dicter le devoir</button>
+    <p class="small" id="dictee-aide">Dis par exemple : « FM cycle 1, pour mardi prochain, lecture de notes, consigne : faire trois séries dans l'Atelier FM ». Dis « à la ligne » pour passer à la ligne.</p>
+    <p class="transcription" id="transcription" aria-live="polite"></p>
+  </div>
   <form id="form" autocomplete="off">
     <input type="hidden" id="f-id">
     <label for="f-cours">Cours</label>
@@ -85,6 +90,7 @@
 
   <footer><a href="index.html">← Voir la page élèves</a> · <a href="confidentialite.html">Confidentialité</a></footer>
 </main>
+<script src="dictee.js"></script>
 <script src="prof.js"></script>
 </body>
 </html>
