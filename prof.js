@@ -234,49 +234,80 @@ function toutAfficher() { remplirSelectCours(); viderFormulaire(); afficherListe
 })();
 
 // ---------- dictée vocale ----------
-// Seule la voix du prof est concernée. Sur Chrome/Android, la reconnaissance passe par les serveurs de Google.
+// Seule la voix du prof est concernée. Chrome/Android : reconnaissance via les serveurs de Google ; Safari : via Apple.
 (function dicteeVocale() {
-  const Reco = window.SpeechRecognition || window.webkitSpeechRecognition;
   const bouton = $("micro"), zone = $("transcription");
-  if (!Reco) {
-    bouton.hidden = true;
-    $("dictee-aide").textContent = "Ce navigateur ne propose pas la dictée intégrée : utilise le micro de ton clavier dans les cases ci-dessous (Chrome ou Safari permettent le bouton de dictée).";
-    return;
-  }
-  let reco = null, final = "", actif = false;
 
   function remplir(texte) {
     const r = Dictee.analyser(texte, data.cours);
-    const champs = [];
-    const poser = (id, v) => { if (!v) return; const e = $(id); e.value = v; e.classList.add("rempli"); setTimeout(() => e.classList.remove("rempli"), 2500); champs.push(id); };
+    const poser = (id, v) => { if (!v) return; const e = $(id); e.value = v; e.classList.add("rempli"); setTimeout(() => e.classList.remove("rempli"), 2500); };
     poser("f-cours", r.cours); poser("f-pour", r.pour); poser("f-titre", r.titre); poser("f-consigne", r.consigne);
     if (!$("f-donne").value) $("f-donne").value = aujourdhui();
     const manque = [];
     if (!r.cours) manque.push("le cours");
     if (!r.pour) manque.push("la date");
     statut(manque.length ? `Vérifie ${manque.join(" et ")}, puis valide.` : "Relis puis clique sur « Ajouter le devoir ».");
+    $("f-titre").scrollIntoView({ behavior: "smooth", block: "center" });
   }
+
+  // Solution universelle : texte dicté avec le micro du clavier
+  $("analyser").addEventListener("click", () => {
+    const t = $("dictee-texte").value.trim();
+    if (!t) { statut("Dicte ou écris d'abord le devoir dans la case."); return; }
+    remplir(t);
+    $("dictee-texte").value = "";
+  });
+
+  const Reco = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!Reco) { bouton.hidden = true; return; }
+
+  const MESSAGES = {
+    "not-allowed": "Micro refusé. Autorise le micro pour ce site dans les réglages du navigateur — ou utilise la case ci-dessous.",
+    "service-not-allowed": "La dictée n'est pas disponible ici (navigateur intégré à une appli, ou dictée/Siri désactivé). Ouvre la page dans Chrome ou Safari — ou utilise la case ci-dessous.",
+    "audio-capture": "Aucun micro détecté.",
+    "network": "La dictée a besoin d'internet : vérifie ta connexion.",
+    "no-speech": "Je n'ai rien entendu, réessaie.",
+    "language-not-supported": "Le français n'est pas disponible pour la dictée sur cet appareil.",
+    "aborted": "Dictée annulée.",
+  };
+  const ios = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  let reco = null, final = "", actif = false, erreur = false;
 
   function arreter() { actif = false; bouton.classList.remove("ecoute"); bouton.textContent = "🎤 Dicter le devoir"; }
 
   bouton.addEventListener("click", () => {
-    if (actif) { reco.stop(); return; }
-    reco = new Reco();
-    reco.lang = "fr-FR"; reco.continuous = true; reco.interimResults = true;
-    final = ""; zone.textContent = "J'écoute…";
-    reco.onresult = e => {
-      let provisoire = "";
-      for (let i = e.resultIndex; i < e.results.length; i++) {
-        if (e.results[i].isFinal) final += e.results[i][0].transcript + " ";
-        else provisoire += e.results[i][0].transcript;
-      }
-      zone.textContent = (final + provisoire).trim() || "J'écoute…";
-    };
-    reco.onerror = e => {
-      zone.textContent = e.error === "not-allowed" ? "Micro refusé : autorise le micro pour ce site dans ton navigateur." : e.error === "no-speech" ? "Je n'ai rien entendu, réessaie." : "Dictée interrompue (" + e.error + ").";
-    };
-    reco.onend = () => { arreter(); if (final.trim()) { zone.textContent = "« " + final.trim() + " »"; remplir(final); } };
-    reco.start(); actif = true;
-    bouton.classList.add("ecoute"); bouton.textContent = "⏹ Terminer la dictée";
+    if (actif) { try { reco.stop(); } catch { arreter(); } return; }
+    final = ""; erreur = false;
+    try {
+      reco = new Reco();
+      reco.lang = "fr-FR";
+      reco.continuous = !ios;      // Safari iOS gère mal le mode continu
+      reco.interimResults = true;
+      reco.onstart = () => { zone.textContent = "J'écoute… parle maintenant."; };
+      reco.onresult = e => {
+        let provisoire = "";
+        final = "";
+        for (let i = 0; i < e.results.length; i++) {
+          if (e.results[i].isFinal) final += e.results[i][0].transcript + " ";
+          else provisoire += e.results[i][0].transcript;
+        }
+        zone.textContent = (final + provisoire).trim() || "J'écoute…";
+        reco._dernier = (final + provisoire).trim();
+      };
+      reco.onerror = e => { erreur = true; zone.textContent = MESSAGES[e.error] || ("Dictée impossible (" + e.error + ") — utilise la case ci-dessous."); };
+      reco.onend = () => {
+        arreter();
+        const texte = (final.trim() || reco._dernier || "").trim();
+        if (texte) { zone.textContent = "« " + texte + " »"; remplir(texte); }
+        else if (!erreur) zone.textContent = "Je n'ai rien entendu. Réessaie, ou utilise la case ci-dessous.";
+      };
+      reco.start();
+      actif = true;
+      bouton.classList.add("ecoute"); bouton.textContent = "⏹ Terminer la dictée";
+      zone.textContent = "Démarrage du micro…";
+    } catch (err) {
+      arreter();
+      zone.textContent = "Dictée impossible sur ce navigateur (" + (err.message || err) + ") — utilise la case ci-dessous.";
+    }
   });
 })();
