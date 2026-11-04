@@ -26,3 +26,7 @@ Site de devoirs à sens unique (prof → élèves), conçu pour des élèves min
 - Jamais de nom, photo, voix ou travail d'élève identifiable.
 - Le site est public : uniquement des consignes valables pour tout un cours.
 - Informer la direction du conservatoire / le DPO de la mairie de l'existence de l'outil.
+
+## Licence
+
+- **Tout le projet** (code, textes, exercices, schémas, partitions) : © 2026 Mickael Le Van, **tous droits réservés** (voir [`LICENSE`](LICENSE)). Reproduction, diffusion et usage commercial interdits sans autorisation écrite de l’auteur. Les éléments de tiers cités restent sous leur propre licence.
