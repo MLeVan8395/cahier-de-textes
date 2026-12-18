@@ -1,0 +1,20 @@
+/* partage-qr v1 : bouton « Partager l'appli » + QR code (© 2026 Mickael Le Van – tous droits réservés) */
+#share{background:var(--panel2,#22262f);color:var(--text,#ece9e2);border:1px solid var(--line,#2e333e);border-radius:9px;padding:8px 12px;font:inherit;font-size:14px;cursor:pointer;white-space:nowrap}
+#share:hover{border-color:var(--muted,#9aa1ad)}
+#share.fixe{position:fixed;top:10px;right:10px;z-index:900}
+.pq-fond{position:fixed;inset:0;z-index:1000;background:rgba(8,9,12,.72);display:flex;align-items:center;justify-content:center;padding:16px}
+.pq-fond[hidden]{display:none}
+.pq-boite{background:var(--panel,#1b1e26);color:var(--text,#ece9e2);border:1px solid var(--line,#2e333e);border-radius:16px;padding:18px;width:min(420px,100%);max-height:100%;overflow:auto;text-align:center;font-family:inherit;box-shadow:0 12px 40px rgba(0,0,0,.6)}
+.pq-boite h2{margin:0 0 4px;font-size:18px}
+.pq-boite .pq-sous{margin:0 0 12px;color:var(--muted,#9aa1ad);font-size:13px}
+.pq-qr{background:#fff;border-radius:12px;padding:10px;width:min(300px,70vw);margin:0 auto;cursor:zoom-in}
+.pq-qr svg{display:block;width:100%;height:auto}
+.pq-fond.grand .pq-qr{width:min(82vh,92vw);cursor:zoom-out}
+.pq-fond.grand .pq-boite{width:auto;background:#fff;border-color:#fff}
+.pq-fond.grand .pq-boite > :not(.pq-qr){display:none}
+.pq-lien{display:block;margin:12px 0 10px;font-family:ui-monospace,Consolas,monospace;font-size:13px;color:var(--text,#ece9e2);word-break:break-all;user-select:all;-webkit-user-select:all}
+.pq-btns{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.pq-btns button{background:var(--panel2,#22262f);color:var(--text,#ece9e2);border:1px solid var(--line,#2e333e);border-radius:9px;padding:8px 11px;font:inherit;font-size:14px;cursor:pointer}
+.pq-btns button:hover{border-color:var(--muted,#9aa1ad)}
+.pq-btns button.ok{border-color:#7bd389;color:#7bd389}
+@media print{.pq-fond,#share{display:none!important}}
